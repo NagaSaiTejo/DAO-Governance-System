@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  hardhat-node:
+    build: .
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - "8545:8545"
+    command: npx hardhat node
+
+  hardhat-deploy:
+    build: .
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - hardhat-node
+    command: npx hardhat run scripts/deploy.js --network localhost
+
+  hardhat-test:
+    build: .
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - hardhat-node
+    command: npx hardhat test --network localhost
